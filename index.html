@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>堰子ども会 ホームページ</title>
+<meta name="claude:search" content="地域の子ども会を紹介するホームページの試作。次のイベントまでのカウントダウン、お知らせ、年間スケジュール、よくある質問、Web入会フォームを1ページにまとめている。黒い太線とオレンジ・黄色を使ったポップな見た目のランディングページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#FFFCF5;overflow-x:clip}
+a{color:#1B1B2F}a:hover{color:#E04414}
+input,select,button{font-family:inherit}
+:focus-visible{outline:3px solid #E04414;outline-offset:2px}
+.card{background:#FFFFFF;border:2px solid #1B1B2F;border-radius:24px;padding:24px 26px}
+.h2{margin:0;font-family:'Dela Gothic One';font-weight:400;font-size:clamp(32px,4vw,44px)}
+.lead{margin:12px 0 0;font-size:17px;line-height:1.8}
+.fee{width:100%;border-collapse:collapse;font-size:15px}
+.fee th,.fee td{border-bottom:2px dashed #E3DED3;padding:12px 8px;text-align:left;vertical-align:top}
+.fee th{font-size:13px;color:#5A5A6E}
+.fee td.n{text-align:right;font-weight:900;white-space:nowrap}
+.fee tr:last-child td{border-bottom:none}
+.formula{margin:18px 0 0;background:#FFF1EB;border-radius:16px;padding:16px 18px;font-weight:700;line-height:1.9}
+.calc label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:15px;padding:8px 0}
+.calc input[type=number]{width:84px;border:2px solid #1B1B2F;border-radius:12px;padding:10px;font-size:16px;text-align:right}
+.calc .chk{justify-content:flex-start}
+.calc .chk input{width:22px;height:22px}
+.total{margin-top:12px;background:#1B1B2F;color:#FFFCF5;border-radius:18px;padding:16px 20px}
+.total b{font-family:'Dela Gothic One';font-weight:400;font-size:36px;color:#FFD23F}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.step{border:2px solid #1B1B2F;border-radius:24px;padding:22px 24px;background:#FFFFFF}
+.step .tag{display:inline-block;border:2px solid #1B1B2F;border-radius:999px;padding:2px 12px;font-weight:900;font-size:13px}
+.step h3{margin:12px 0 6px;font-family:'Dela Gothic One';font-weight:400;font-size:22px;line-height:1.4}
+.step p{margin:0;font-size:15px;line-height:1.8}
+.meter{display:flex;gap:4px;margin-top:12px}.meter i{flex:1;height:12px;border:2px solid #1B1B2F;border-radius:6px;background:#FFFFFF}.meter i.on{background:#FF6B3D}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.roles div{border:2px solid #1B1B2F;border-radius:20px;padding:16px 18px;background:#FFFCF5}
+.roles b{font-size:17px}.roles p{margin:6px 0 0;font-size:14px;line-height:1.7}
+.who{display:inline-block;margin-top:8px;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;border:2px solid #1B1B2F}
+.plan{display:inline-block;margin-left:10px;vertical-align:middle;font-family:'Zen Kaku Gothic New';font-weight:900;font-size:14px;background:#D9D4FF;border:2px solid #1B1B2F;border-radius:999px;padding:3px 12px}
+.wip{display:inline-flex;align-items:center;gap:4px;background:#FFD23F;color:#1B1B2F;border:2px solid #1B1B2F;border-radius:999px;padding:1px 12px 1px 2px;font-weight:900;font-size:13px;line-height:1.4;vertical-align:middle;white-space:nowrap}
+.wip .ch{width:30px;height:30px;flex:none}
+.wipbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:700;color:#1B1B2F}
+.wipbox .ch{width:96px;height:96px}
+.wiprow{display:flex;align-items:center;gap:12px;background:#FFF8D6;border:2px dashed #1B1B2F;border-radius:16px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.6}
+.wiprow .ch{width:56px;height:56px;flex:none}
+.tape{position:absolute;left:0;right:0;bottom:16px;height:16px;background:repeating-linear-gradient(-45deg,#FFD23F 0 12px,#1B1B2F 12px 24px)}
+.ch .hm{transform-origin:48px 44px;transform-box:view-box;animation:hm .7s ease-in-out infinite alternate}
+.ch .bd{animation:bd .7s ease-in-out infinite alternate}
+.ch .sp{animation:sp .7s steps(1) infinite}
+@keyframes hm{from{transform:rotate(-35deg)}to{transform:rotate(25deg)}}
+@keyframes bd{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes sp{0%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ch .hm,.ch .bd,.ch .sp{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Zen Kaku Gothic New', sans-serif; color: #1B1B2F; background: #FFFCF5; min-height: 100vh" data-canvas-width="1280" data-canvas-height="4500" data-document-role="page" data-label="トップページ（ポップ系）">
+
+
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(255,252,245,0.94); border-bottom: 2px solid #1B1B2F">
+<div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 10px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #FF6B3D; border: 2px solid #1B1B2F; display: flex; align-items: center; justify-content: center; font-family: 'Dela Gothic One'; font-size: 20px; color: #1B1B2F">堰</span>
+<span style="font-family: 'Dela Gothic One'; font-size: 22px; color: #1B1B2F">堰子ども会</span>
+</a>
+<nav aria-label="メインメニュー" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-weight: 700; font-size: 15px">
+<a href="#news" style="text-decoration: none">お知らせ</a>
+<a href="#value" style="text-decoration: none">あそぶ・まなぶ・つながる</a>
+<a href="#schedule" style="text-decoration: none">スケジュール</a>
+<a href="#photo" style="text-decoration: none">フォト</a>
+<a href="#faq" style="text-decoration: none">はじめての方へ</a>
+<a href="#fee" style="text-decoration: none">会費・役割</a>
+<a href="#join" style="text-decoration: none; background: #1B1B2F; color: #FFFCF5; padding: 12px 20px; border-radius: 999px; min-height: 20px">入会する</a>
+</nav>
+</div>
+</header>
+
+
+<section id="top" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0">
+<p style="margin: 0 0 18px; display: inline-block; font-weight: 900; font-size: 14px; letter-spacing: 0.12em; background: #FFD23F; border: 2px solid #1B1B2F; border-radius: 999px; padding: 6px 16px">KIDS × ENTERTAINMENT × LEARNING</p>
+<h1 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: 1.12">あそぶ、<br>まなぶ、<br><span style="position: relative; display: inline-block">つながる。<svg aria-hidden="true" viewBox="0 0 300 24" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -10px; width: 100%; height: 22px"><path d="M4 16 C 60 4, 110 22, 160 12 S 260 6, 296 14" fill="none" stroke="#FF6B3D" stroke-width="7" stroke-linecap="round"></path></svg></span></h1>
+<p style="margin: 32px 0 0; font-size: 18px; line-height: 1.9; max-width: 520px">相撲大会に七夕まつり、お神輿に盆踊り。学校行事ではできない体験を、地域みんなで。楽しみながら、たくさんの思い出をつくっています。</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#join" style="text-decoration: none; background: #FF6B3D; color: #1B1B2F; border: 2px solid #1B1B2F; box-shadow: 4px 4px 0 #1B1B2F; font-weight: 900; font-size: 17px; padding: 16px 30px; border-radius: 999px">Webでカンタン入会</a>
+<a href="#schedule" style="text-decoration: none; background: #FFFCF5; color: #1B1B2F; border: 2px solid #1B1B2F; font-weight: 700; font-size: 17px; padding: 16px 30px; border-radius: 999px">年間スケジュールを見る</a>
+</div>
+<p style="margin: 22px 0 0; font-size: 15px; font-weight: 700">対象：堰在住の0歳〜小学6年生（未就学児は保護者の付き添いが必要です）</p>
+</div>
+
+<div style="flex: 1 1 340px; position: relative">
+<svg aria-hidden="true" viewBox="0 0 60 60" style="position: absolute; top: -26px; right: -6px; width: 56px; height: 56px"><path d="M30 4 L35 25 L56 30 L35 35 L30 56 L25 35 L4 30 L25 25 Z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"></path></svg>
+<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 28px; box-shadow: 8px 8px 0 #1B1B2F; padding: 32px">
+<p style="margin: 0; font-weight: 900; font-size: 14px; letter-spacing: 0.1em; color: #5A5A6E">NEXT EVENT</p>
+<p id="nx-name" style="margin: 10px 0 0; font-family: 'Dela Gothic One'; font-size: 30px; line-height: 1.3"></p>
+<p style="margin: 8px 0 0; font-size: 16px; font-weight: 700; line-height: 1.6"><span id="nx-label"></span><br><span id="nx-place"></span></p>
+<div style="margin-top: 20px; display: flex; align-items: baseline; gap: 8px; background: #FFF1EB; border-radius: 18px; padding: 18px 22px">
+<span style="font-size: 16px; font-weight: 700" id="nx-pre"></span>
+<span style="font-family: 'Dela Gothic One'; font-size: 64px; line-height: 1; color: #1B1B2F" id="nx-num"></span>
+<span style="font-size: 16px; font-weight: 700" id="nx-post"></span>
+</div>
+<p style="margin: 22px 0 10px; font-weight: 900; font-size: 13px; letter-spacing: 0.1em; color: #5A5A6E">そのあとの予定</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px" id="nx-later"></ul>
+</div>
+</div>
+</section>
+
+
+<section id="news" style="max-width: 1160px; margin: 0 auto; padding: 0 24px 48px">
+<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 28px; padding: 28px 32px">
+<div style="display: flex; align-items: baseline; gap: 14px">
+<h2 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: 30px">お知らせ</h2>
+<span style="font-weight: 900; font-size: 13px; letter-spacing: 0.14em; color: #5A5A6E">NEWS</span>
+</div>
+<ul style="margin: 16px 0 0; padding: 0; list-style: none" id="news-list"></ul>
+</div>
+</section>
+
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 0 24px">
+<div style="background: #1B1B2F; color: #FFFCF5; border-radius: 28px; padding: 32px 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<div style="display: flex; align-items: center; gap: 20px; flex: 1 1 480px">
+<svg aria-hidden="true" viewBox="0 0 80 80" style="width: 72px; height: 72px; flex: none"><circle cx="40" cy="44" r="28" fill="#FFD23F" stroke="#FFFCF5" stroke-width="2.5"></circle><circle cx="31" cy="42" r="3.5" fill="#1B1B2F"></circle><circle cx="49" cy="42" r="3.5" fill="#1B1B2F"></circle><path d="M32 53 Q40 60 48 53" fill="none" stroke="#1B1B2F" stroke-width="3" stroke-linecap="round"></path><text x="40" y="20" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFCF5">?</text></svg>
+<div>
+<p style="margin: 0; font-weight: 900; font-size: 13px; letter-spacing: 0.14em; color: #FFD23F">期間限定</p>
+<p style="margin: 6px 0 0; font-family: 'Dela Gothic One'; font-size: 26px; line-height: 1.35">堰子ども会のキャラクター、大募集！</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.7">絵を描いて応募しよう。最後はみんなの投票で決定します。締切 <span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span></p>
+</div>
+</div>
+<a href="#join" style="text-decoration: none; background: #FFD23F; color: #1B1B2F; font-weight: 900; font-size: 16px; padding: 15px 28px; border-radius: 999px">応募のしかた</a>
+</div>
+</section>
+
+
+<section id="value" style="max-width: 1160px; margin: 0 auto; padding: 96px 24px 40px">
+<h2 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: clamp(32px, 4vw, 44px)">子ども会で、できること。</h2>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.8">ただのイベント係じゃない。子どもと地域が、一緒に育つ場所です。</p>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+
+<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 64px; height: 64px; border-radius: 20px; background: #FF6B3D; border: 2px solid #1B1B2F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01M15 9h.01"></path></svg></div>
+<p style="margin: 0; font-weight: 900; font-size: 13px; letter-spacing: 0.14em; color: #5A5A6E">ENTERTAINMENT</p>
+<h3 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: 30px">あそぶ</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.8">季節ごとのイベントで、学校や学年をこえた友だちができる。</p>
+<ul style="margin: 4px 0 0; padding-left: 20px; font-size: 15px; line-height: 2">
+<li>相撲大会・親子運動会</li><li>七夕まつり・盆踊り・バーベキュー</li><li>羽根つき大会・キャラクター企画</li>
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 64px; height: 64px; border-radius: 20px; background: #FFD23F; border: 2px solid #1B1B2F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6s3-2 10 0v14c-7-2-10 0-10 0z"></path><path d="M22 6s-3-2-10 0v14c7-2 10 0 10 0z"></path></svg></div>
+<p style="margin: 0; font-weight: 900; font-size: 13px; letter-spacing: 0.14em; color: #5A5A6E">LEARNING</p>
+<h3 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: 30px">まなぶ</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.8">遊びの中に、環境やまちのことを知るきっかけを。</p>
+<ul style="margin: 4px 0 0; padding-left: 20px; font-size: 15px; line-height: 2">
+<li>多摩川美化運動（SDGs）</li><li>防災訓練・防災マップ</li><li>書道・絵画展・子ども記者</li>
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 64px; height: 64px; border-radius: 20px; background: #8FD3FF; border: 2px solid #1B1B2F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 14.5c3 0 5.5 2 5.5 5"></path></svg></div>
+<p style="margin: 0; font-weight: 900; font-size: 13px; letter-spacing: 0.14em; color: #5A5A6E">COMMUNITY</p>
+<h3 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: 30px">つながる</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.8">見守ってくれる大人が、まちにたくさんいる安心感。</p>
+<ul style="margin: 4px 0 0; padding-left: 20px; font-size: 15px; line-height: 2">
+<li>堰稲荷神社例大祭（神輿・山車）</li><li>6年生を送る会</li><li>見守り隊・地元のお店紹介</li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section id="schedule" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<h2 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: clamp(32px, 4vw, 44px)">年間スケジュール</h2>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.8">例年の活動内容です。ワンタップで自分のカレンダーに追加できます。</p>
+</div>
+<a href="#schedule" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B1B2F; border-radius: 999px; padding: 13px 22px; font-weight: 700; font-size: 15px; background: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"></path></svg>カレンダーに追加 <span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span></a>
+</div>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="border: 2px solid #1B1B2F; border-radius: 24px; overflow: hidden; background: #FFFFFF">
+<p style="margin: 0; padding: 14px 22px; background: #FFC9D6; border-bottom: 2px solid #1B1B2F; font-family: 'Dela Gothic One'; font-size: 20px">春　4〜6月</p>
+<ul style="margin: 0; padding: 18px 22px; list-style: none; font-size: 15px; line-height: 2.1"><li><b>5月</b>　相撲大会</li><li><b>6月</b>　多摩川美化運動</li><li><b>6月</b>　バーベキュー</li></ul>
+</div>
+<div style="border: 2px solid #1B1B2F; border-radius: 24px; overflow: hidden; background: #FFFFFF">
+<p style="margin: 0; padding: 14px 22px; background: #8FD3FF; border-bottom: 2px solid #1B1B2F; font-family: 'Dela Gothic One'; font-size: 20px">夏　7〜9月</p>
+<ul style="margin: 0; padding: 18px 22px; list-style: none; font-size: 15px; line-height: 2.1"><li><b>7月</b>　七夕まつり</li><li><b>8月</b>　盆踊り・灯篭流し</li><li><b>8月</b>　ラジオ体操</li></ul>
+</div>
+<div style="border: 2px solid #1B1B2F; border-radius: 24px; overflow: hidden; background: #FFFFFF">
+<p style="margin: 0; padding: 14px 22px; background: #FFB27A; border-bottom: 2px solid #1B1B2F; font-family: 'Dela Gothic One'; font-size: 20px">秋　10〜12月</p>
+<ul style="margin: 0; padding: 18px 22px; list-style: none; font-size: 15px; line-height: 2.1"><li><b>10月</b>　堰稲荷神社例大祭（神輿・山車）</li><li><b>10月</b>　親子運動会・防災訓練</li><li><b>12月</b>　書道・絵画展</li><li><b>12月</b>　火の用心（夜回り）</li></ul>
+</div>
+<div style="border: 2px solid #1B1B2F; border-radius: 24px; overflow: hidden; background: #FFFFFF">
+<p style="margin: 0; padding: 14px 22px; background: #D9D4FF; border-bottom: 2px solid #1B1B2F; font-family: 'Dela Gothic One'; font-size: 20px">冬　1〜3月</p>
+<ul style="margin: 0; padding: 18px 22px; list-style: none; font-size: 15px; line-height: 2.1"><li><b>1月</b>　羽根つき大会（部会・区大会）</li><li><b>2月</b>　羽根つき市大会・作品展</li><li><b>2月</b>　日帰りツアー</li><li><b>3月</b>　6年生を送る会</li></ul>
+</div>
+</div>
+</section>
+
+
+<section id="photo" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px">
+<h2 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: clamp(32px, 4vw, 44px)">イベントの様子</h2>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.8">お子さんの顔が写らない写真だけを載せています。</p>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #FFE3D8; border: 2px solid #1B1B2F; border-radius: 24px; position: relative; overflow: hidden"><div class="wipbox" style="height:100%;padding-bottom:28px"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg><span class="wip" style="padding-left:12px">建設中</span><span style="font-size:14px">写真をじゅんび中です</span></div><span class="tape" aria-hidden="true"></span></div>
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #FFF3C4; border: 2px solid #1B1B2F; border-radius: 24px; position: relative; overflow: hidden"><div class="wipbox" style="height:100%;padding-bottom:28px"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg><span class="wip" style="padding-left:12px">建設中</span><span style="font-size:14px">写真をじゅんび中です</span></div><span class="tape" aria-hidden="true"></span></div>
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #DDF1FF; border: 2px solid #1B1B2F; border-radius: 24px; position: relative; overflow: hidden"><div class="wipbox" style="height:100%;padding-bottom:28px"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg><span class="wip" style="padding-left:12px">建設中</span><span style="font-size:14px">写真をじゅんび中です</span></div><span class="tape" aria-hidden="true"></span></div>
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #ECE9FF; border: 2px solid #1B1B2F; border-radius: 24px; position: relative; overflow: hidden"><div class="wipbox" style="height:100%;padding-bottom:28px"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg><span class="wip" style="padding-left:12px">建設中</span><span style="font-size:14px">写真をじゅんび中です</span></div><span class="tape" aria-hidden="true"></span></div>
+</div>
+</section>
+
+
+<section id="faq" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px">
+<h2 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: clamp(32px, 4vw, 44px)">はじめての方へ<span style="font-size: 0.55em; margin-left: 14px; background: #FFD23F; border: 2px solid #1B1B2F; border-radius: 999px; padding: 4px 14px; vertical-align: middle; font-family: 'Zen Kaku Gothic New'; font-weight: 900">ぶっちゃけQ&amp;A</span></h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 22px; padding: 24px 26px"><p style="margin: 0; font-weight: 900; font-size: 17px"><span style="color: #E04414; margin-right: 8px">Q.</span>会費はいくら？</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8">お子さん1人ずつにかかります。年長さん〜小学生は1,600円（年会費1,400円＋安全会費200円）、0歳〜年中さんは会費無料で、安全会費の200円だけ。行事に参加する保護者もお一人200円です。<a href="#fee" style="font-weight:900">くわしい計算と早見表へ</a></p></div>
+<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 22px; padding: 24px 26px"><p style="margin: 0; font-weight: 900; font-size: 17px"><span style="color: #E04414; margin-right: 8px">Q.</span>役員は必ず回ってくる？</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8">未就学のお子さんだけのご家庭は、役員・係はありません。小学生になったら、1家庭1つの係をお願いする形を考えています（検討中）。<a href="#role" style="font-weight:900">役割の一覧へ</a></p></div>
+<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 22px; padding: 24px 26px"><p style="margin: 0; font-weight: 900; font-size: 17px"><span style="color: #E04414; margin-right: 8px">Q.</span>共働きでも大丈夫？</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8"><span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span><br>ただいま回答を準備中です。気になる方は役員までお気軽にどうぞ。</p></div>
+<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 22px; padding: 24px 26px"><p style="margin: 0; font-weight: 900; font-size: 17px"><span style="color: #E04414; margin-right: 8px">Q.</span>未就学児や、転入してきたばかりでも入れる？</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8">堰在住の0歳〜小学6年生なら大歓迎。未就学児は保護者の付き添いをお願いしています。途中入会もOKで、10月以降なら会費は半額です。</p></div>
+</div>
+</section>
+
+
+<!-- 会費のしくみ -->
+<section id="fee" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px">
+<h2 class="h2">会費のしくみ</h2>
+<p class="lead">会費は「お子さん1人ごと」と「行事に参加する保護者1人ごと」に計算します。家族単位の定額ではありません。</p>
+<div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+<div class="card">
+<p style="margin:0 0 8px;font-family:'Dela Gothic One';font-size:20px">1人あたりの金額（1年間）</p>
+<table class="fee"><thead><tr><th>だれ</th><th>年会費</th><th>安全会費</th><th>合計</th></tr></thead><tbody>
+<tr><td>年長さん〜小学6年生</td><td class="n">1,400円</td><td class="n">200円</td><td class="n">1,600円</td></tr>
+<tr><td>0歳〜年中さん</td><td class="n">0円</td><td class="n">200円</td><td class="n">200円</td></tr>
+<tr><td>行事に参加する保護者</td><td class="n">0円</td><td class="n">200円</td><td class="n">200円</td></tr>
+</tbody></table>
+<div class="formula">合計 ＝ 1,600円 × 年長〜小学生の人数<br>　　＋ 200円 × 0歳〜年中の人数<br>　　＋ 200円 × 参加する保護者の人数</div>
+<p style="margin:14px 0 0;font-size:14px;line-height:1.8"><b>安全会費とは？</b>　全国子ども会安全共済会の保険料です。行事中のけがなどに備えるもので、行事に参加する大人も加入します。<br><b>10月以降に入会した場合</b>　年会費（1,400円）が半額の700円になります。安全会費は半額にならず、200円のままです。<br><b>途中で退会した場合</b>　納めた会費は返金されません（安全会費も返金できません）。<br><b>払い方・時期</b>　入会するときに、会長へ直接お支払いください。</p>
+</div>
+<div class="card calc" style="background:#FFF8D6">
+<p style="margin:0 0 8px;font-family:'Dela Gothic One';font-size:20px">うちはいくら？ かんたん計算</p>
+<label>年長さん〜小学生の人数<input type="number" id="c-k" min="0" max="9" value="2" inputmode="numeric"></label>
+<label>0歳〜年中さんの人数<input type="number" id="c-y" min="0" max="9" value="0" inputmode="numeric"></label>
+<label>行事に参加する保護者の人数<input type="number" id="c-a" min="0" max="9" value="2" inputmode="numeric"></label>
+<label class="chk"><input type="checkbox" id="c-h">10月以降に入会する（年会費が半額）</label>
+<div class="total" role="status"><span id="c-f" style="font-size:14px;line-height:1.7;display:block"></span><b id="c-t">3,600</b> 円</div>
+</div>
+</div>
+</section>
+
+<!-- 役員・お手伝い -->
+<section id="role" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px">
+<h2 class="h2">役員・お手伝いのこと<span class="plan">検討中の案</span></h2>
+<p class="lead">いまは、昔から関わってくださっている方を中心に「やれる人がやる」形で運営しています。これからは負担が一部の人に集まらないよう、お子さんの年齢に合わせて少しずつ分担する形にしていく予定です。</p>
+<div class="steps">
+<div class="step"><span class="tag" style="background:#DDF1FF">未就学のお子さんだけ</span><h3>役員・係はなし</h3><p>行事に参加して、楽しんでもらうだけでOK。まずは子ども会の雰囲気を知ってください。</p><div class="meter" aria-label="負担 0/3"><i></i><i></i><i></i></div></div>
+<div class="step"><span class="tag" style="background:#FFF3C4">小学生がいる</span><h3>1家庭1つの係</h3><p>下の一覧から、1年に1つ係を担当します。行事の日のお手伝いが中心です。</p><div class="meter" aria-label="負担 1/3"><i class="on"></i><i></i><i></i></div></div>
+<div class="step"><span class="tag" style="background:#FFE3D8">中心メンバー</span><h3>会の運営</h3><p>会長・副会長・会計を各1名。任期は1年で、総会で決めます（総会の時期は<span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span>）。役員をするご家庭は、係を兼ねなくて大丈夫です。</p><div class="meter" aria-label="負担 2/3"><i class="on"></i><i class="on"></i><i></i></div></div>
+</div>
+<div class="card" style="margin-top:24px">
+<p style="margin:0;font-family:'Dela Gothic One';font-size:20px">どんな役割があるの？</p>
+<div class="roles">
+<div><b>会長・副会長</b><p>会全体のまとめ役。町会や市・区の子ども会との連絡、年間計画づくり。</p><span class="who" style="background:#FFE3D8">中心メンバー</span></div>
+<div><b>会計</b><p>会費の集金と管理、1年の収支報告。</p><span class="who" style="background:#FFE3D8">中心メンバー</span></div>
+<div><b>会計監査</b><p>会計の確認役。置くかどうかは <span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span></p><span class="who" style="background:#FFE3D8">中心メンバー</span></div>
+<div><b>連絡係</b><p>お知らせの配信、ホームページやグループの更新。</p><span class="who" style="background:#FFF3C4">小学生がいる家庭</span></div>
+<div><b>行事係</b><p>担当する行事（相撲大会・七夕・盆踊りなど）の準備と当日の運営。</p><span class="who" style="background:#FFF3C4">小学生がいる家庭</span></div>
+<div><b>大会・作品展係</b><p>羽根つき大会や作品展の申し込み、付き添い。</p><span class="who" style="background:#FFF3C4">小学生がいる家庭</span></div>
+<div><b>見守り・安全係</b><p>行事中の見守り、火の用心や防災訓練のサポート。</p><span class="who" style="background:#FFF3C4">小学生がいる家庭</span></div>
+</div>
+<p style="margin:16px 0 0;font-size:14px;line-height:1.8">係の名前・人数・仕事量の目安は、会の規約といっしょに決めていきます。それぞれの年間の仕事量は <span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span></p>
+</div>
+</section>
+
+<section id="join" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 96px">
+<div style="background: #FF6B3D; border: 2px solid #1B1B2F; border-radius: 36px; box-shadow: 10px 10px 0 #1B1B2F; padding: 48px 40px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 320px">
+<h2 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: clamp(32px, 4vw, 44px); line-height: 1.3">入会は、<br>Webで3分。</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.9; font-weight: 700">フォームを送ると、役員から案内のご連絡をします。わからないことは、お気軽にご相談ください。</p>
+</div>
+<form id="join-form" style="flex: 1 1 420px; background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 26px; padding: 30px; display: flex; flex-direction: column; gap: 18px">
+<fieldset class="child" style="margin: 0; border: 2px dashed #1B1B2F; border-radius: 18px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px">
+<legend style="font-weight: 900; font-size: 15px; padding: 0 6px">お子さん</legend>
+<label style="flex: 2 1 160px; display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px">氏名<input type="text" style="border: 2px solid #1B1B2F; border-radius: 12px; padding: 12px 14px; font-size: 16px"></label>
+<label style="flex: 1 1 90px; display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px">性別<select style="border: 2px solid #1B1B2F; border-radius: 12px; padding: 12px 10px; font-size: 16px; background: #FFFFFF"><option>選択</option><option>男の子</option><option>女の子</option></select></label>
+<label style="flex: 1 1 110px; display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px">学年<select style="border: 2px solid #1B1B2F; border-radius: 12px; padding: 12px 10px; font-size: 16px; background: #FFFFFF"><option>選択</option><option>未就学（年少以下）</option><option>年中</option><option>年長</option><option>小学1年</option><option>小学2年</option><option>小学3年</option><option>小学4年</option><option>小学5年</option><option>小学6年</option></select></label>
+<button type="button" id="add-sib" style="flex-basis: 100%; background: none; border: none; text-align: left; padding: 6px 0; min-height: 44px; font-family: inherit; font-weight: 900; font-size: 15px; color: #1B1B2F; cursor: pointer">＋ きょうだいを追加</button>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px">保護者のお名前（参加される方全員）<input type="text" placeholder="例）堰 太郎、堰 花子" style="border: 2px solid #1B1B2F; border-radius: 14px; padding: 14px 16px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px">ご住所<input type="text" style="border: 2px solid #1B1B2F; border-radius: 14px; padding: 14px 16px; font-size: 16px"></label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px">電話番号<input type="tel" style="border: 2px solid #1B1B2F; border-radius: 14px; padding: 14px 16px; font-size: 16px"></label>
+<label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px">メールアドレス<input type="email" placeholder="example@mail.com" style="border: 2px solid #1B1B2F; border-radius: 14px; padding: 14px 16px; font-size: 16px"></label>
+</div>
+<div style="background: #FFF1EB; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; font-size: 15px"><span>会費の目安（例：年長以上の子ども2人＋大人2人）</span><span style="font-family: 'Dela Gothic One'; font-size: 22px">3,600円</span></div>
+<label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.7"><input type="checkbox" style="width: 22px; height: 22px; margin: 2px 0 0; flex: none">会の規約（顔が写らない写真のHP掲載を含む）に同意します</label>
+<div class="wiprow"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg><span>入会フォームは<span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span>です。送信できるようになるまで、もう少しお待ちください。</span></div><p id="join-msg" role="status" style="margin:0;font-weight:700;font-size:15px"></p><button type="submit" style="background: #1B1B2F; color: #FFFCF5; border: none; border-radius: 999px; padding: 17px; font-family: inherit; font-weight: 900; font-size: 17px; cursor: pointer">送信する</button>
+</form>
+</div>
+</section>
+
+
+<footer style="border-top: 2px solid #1B1B2F; background: #1B1B2F; color: #FFFCF5">
+<div style="max-width: 1160px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<p style="margin: 0; font-family: 'Dela Gothic One'; font-size: 22px">堰子ども会</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.8">お問い合わせ：<span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span></p>
+</div>
+</footer>
+</div>
+<script>
+{
+const EVENTS = [
+      { date: '2026-12-29', short: '12/29', name: '火の用心（夜回り）', label: '12月29日（火）夕方ごろ〜', place: '町内（堰青年会さんと一緒に）' },
+      { date: '2027-01-17', short: '1/17', name: '羽根つき大会（稲田部会）', label: '1月17日（日）8:45 開会式', place: '稲田小学校 体育館' },
+      { date: '2027-01-24', short: '1/24', name: '羽根つき大会（多摩区大会）', label: '1月24日（日）午前中〜', place: '稲田小学校' },
+      { date: '2027-02-06', short: '2/6', name: '羽根つき大会（市大会）', label: '2月6日（土）', place: '詳細は後日お知らせします' },
+      { date: '2027-02-11', short: '2/11', name: '作品展（書道・絵画ほか）', label: '2月11日（木・祝）〜18日（木）', place: '高津市民館 11・12階' },
+      { date: '2027-02-21', short: '2/21', name: '堰子ども会 日帰りツアー', label: '2月21日（日）', place: '詳細は後日お知らせします' }
+    ];
+    // お知らせはここに追加（新しい順）。掲載から14日間は New! が付きます
+    const NEWS = [
+      { id: 'hanetsuki', date: '2026-12-12', tag: 'イベント', title: '羽根つき大会のご案内（部会・区大会・市大会）',
+        body: '■ 日程\n・稲田部会　1月17日（日）8:45開会式／稲田小学校 体育館（お昼過ぎ終了予定）\n・多摩区大会　1月24日（日）\n・市大会　2月6日（土）\n※詳細は後日お知らせします。\n\n■ 部門（個人戦か団体戦のどちらか一方に出場できます）\n【団体戦】\n・小学生の部：小1〜小6の各1名、計6名で1チーム（下の学年の子が上の学年の枠に入るのはOK）\n・中学生の部：3名で1チーム\n・お母さんの部：3名で1チーム\n【個人戦】\n・小学生Ⅰ部（小1・小2）／Ⅱ部（小3・小4）／Ⅲ部（小5・小6）' },
+      { id: 'sakuhin', date: '2026-12-12', tag: '募集', title: '第60回 作品展の応募要項（書道・絵画・ちぎり絵・イラスト）',
+        body: '■ 書道の部（課題）\n小1・2「ふれあい」／小3・4「助け合い」／小5・6「共に生きる」（いずれも楷書）／中学生「永遠の友情」\n■ 絵画の部（幼児〜中学生）・ちぎり絵の部（小学生〜中学生）・イラストの部（幼児〜中学生）：課題は自由\n※マンガやアニメのキャラクターを描いた作品は審査の対象外です。\n※応募は各部門ひとり1点まで。\n\n■ 全作品展示　2月11日（木・祝）〜18日（木）高津市民館 11・12階\n■ 表彰式　2月23日（火・祝）高津市民館 12階\n\n用紙サイズなど細かいルールは役員までお問い合わせください。' },
+      { id: 'matome', date: '2026-12-01', tag: 'イベント', title: '12月〜2月のイベントまとめ',
+        body: '・12月29日（火）火の用心　夕方ごろから。堰青年会さんと一緒に町内を回ります\n・1月17日（日）羽根つき大会（稲田部会）朝から昼過ぎまで／稲田小学校\n・1月24日（日）羽根つき大会（多摩区大会）午前中から／稲田小学校\n・2月6日（土）羽根つき大会（市大会）\n・2月21日（日）堰子ども会 日帰りツアー\n\n追加のイベントは随時お知らせします。' }
+    ];
+    const TAG_BG={'イベント':'#FFE3D8','募集':'#FFF3C4','お知らせ':'#DDF1FF'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>{const p=d.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);};
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const up=EVENTS.map(e=>({...e,days:Math.round((ymd(e.date)-today)/86400000)})).filter(e=>e.days>=0);
+const nx=up[0]||{name:'次のイベントは準備中',label:'決まりしだいお知らせします',place:'',days:null};
+const $=id=>document.getElementById(id);
+$('nx-name').textContent=nx.name;$('nx-label').textContent=nx.label;$('nx-place').textContent=nx.place;
+const isToday=nx.days===0;
+$('nx-pre').textContent=nx.days===null||isToday?'':'あと';
+$('nx-num').textContent=nx.days===null?'…':isToday?'今日！':String(nx.days);
+$('nx-post').textContent=nx.days===null||isToday?'':'日';
+$('nx-later').innerHTML=up.slice(1,4).map(e=>'<li style="display:flex;gap:12px;font-size:14px;line-height:1.5"><b style="flex:none;width:48px">'+esc(e.short)+'</b><span>'+esc(e.name)+'</span></li>').join('');
+let openId=null;
+function drawNews(){
+ $('news-list').innerHTML=NEWS.map(n=>{
+  const d=ymd(n.date),open=openId===n.id,isNew=(Date.now()-d.getTime())<14*86400000;
+  const lbl=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  return '<li style="border-top:2px dashed #E3DED3"><button type="button" data-id="'+esc(n.id)+'" aria-expanded="'+open+'" style="width:100%;background:none;border:none;padding:16px 0;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;text-align:left;color:#1B1B2F;cursor:pointer">'
+  +'<span style="width:92px;font-weight:700;font-size:14px;color:#5A5A6E">'+lbl+'</span>'
+  +'<span style="background:'+(TAG_BG[n.tag]||'#EEEEEE')+';border:2px solid #1B1B2F;border-radius:999px;padding:2px 12px;font-weight:700;font-size:12px">'+esc(n.tag)+'</span>'
+  +(isNew?'<span style="background:#1B1B2F;color:#FFD23F;border-radius:999px;padding:3px 11px;font-weight:900;font-size:12px">New!</span>':'')
+  +'<span style="flex:1 1 260px;font-weight:900;font-size:16px;line-height:1.5">'+esc(n.title)+'</span>'
+  +'<span aria-hidden="true" style="font-weight:900;font-size:22px;width:24px;text-align:center">'+(open?'−':'+')+'</span></button>'
+  +(open?'<div style="margin:0 0 18px;background:#FFFCF5;border:2px solid #1B1B2F;border-radius:18px;padding:18px 22px;font-size:15px;line-height:1.9;white-space:pre-line">'+esc(n.body)+'</div>':'')
+  +'</li>';}).join('');
+}
+drawNews();
+$('news-list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;openId=openId===b.dataset.id?null:b.dataset.id;drawNews();});
+$('add-sib').addEventListener('click',()=>{const f=document.querySelector('fieldset.child');const c=f.cloneNode(true);c.querySelector('#add-sib').remove();c.querySelectorAll('input').forEach(i=>i.value='');c.querySelectorAll('select').forEach(s=>s.selectedIndex=0);c.querySelector('legend').textContent='きょうだい';const all=document.querySelectorAll('fieldset.child');all[all.length-1].after(c);});
+const num=id=>Math.max(0,Math.min(99,parseInt($(id).value,10)||0));
+function calc(){const k=num('c-k'),y=num('c-y'),a=num('c-a'),h=$('c-h').checked;const fee=h?700:1400;const tot=k*(fee+200)+y*200+a*200;
+$('c-f').textContent=(fee+200).toLocaleString()+'円×'+k+'人 ＋ 200円×'+y+'人 ＋ 200円×'+a+'人';$('c-t').textContent=tot.toLocaleString();}
+['c-k','c-y','c-a','c-h'].forEach(id=>$(id).addEventListener('input',calc));calc();
+$('join-form').addEventListener('submit',e=>{e.preventDefault();$('join-msg').textContent='※試作版のため、まだ送信はされません。本番では役員に届く仕組みをつなぎます。';});
+}
+</script>
+</body></html>
