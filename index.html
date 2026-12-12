@@ -13,6 +13,37 @@ body{margin:0;background:#FFFCF5;overflow-x:clip}
 a{color:#1B1B2F}a:hover{color:#E04414}
 input,select,button{font-family:inherit}
 :focus-visible{outline:3px solid #E04414;outline-offset:2px}
+.evs{padding-top:24px;padding-bottom:16px}
+.ev>summary{list-style:none;cursor:pointer;border:2px solid #1B1B2F;border-radius:28px;padding:26px 30px;box-shadow:6px 6px 0 #1B1B2F;position:relative}
+.ev>summary::-webkit-details-marker{display:none}
+.ev>summary .lead{margin-bottom:0}
+.ev .open{display:inline-block;margin-top:16px;background:#1B1B2F;color:#FFFCF5;border-radius:999px;padding:10px 20px;font-weight:900;font-size:15px}
+.ev .open::after{content:" ＋"}.ev[open] .open::after{content:" −"}
+.ev[open] .open{background:#FFFCF5;color:#1B1B2F;border:2px solid #1B1B2F}
+.ev[open]>summary .open{font-size:0}.ev[open]>summary .open::before{content:"とじる";font-size:15px}
+.evbody{padding-top:4px}
+.doc{max-width:1160px;margin:0 auto;padding:72px 24px 40px}
+.kicker{margin:0 0 10px;font-weight:900;font-size:14px;color:#5A5A6E}
+.dates{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.dates div{background:#1B1B2F;color:#FFFCF5;border-radius:20px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.dates span{font-size:13px;font-weight:700;color:#FFD23F}.dates b{font-family:'Dela Gothic One';font-weight:400;font-size:22px}.dates small{font-size:13px;line-height:1.6}
+.bu{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.bt{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;font-family:'Dela Gothic One';font-size:22px;border:2px solid #1B1B2F;border-radius:14px;padding:8px 14px}
+.bt small{font-family:'Zen Kaku Gothic New';font-weight:900;font-size:13px}
+.doc ul,.doc ol{margin:12px 0 0;padding-left:22px;font-size:15px;line-height:1.85}
+.doc li{margin-bottom:4px}
+.doc li.ng{list-style:none;margin-left:-22px;padding-left:24px;position:relative}
+.doc li.ng::before{content:"×";position:absolute;left:2px;font-weight:900;color:#E04414}
+.sub{margin:18px 0 0;font-weight:900;font-size:16px}
+.note{margin:14px 0 0;background:#FFF1EB;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.8}
+.kadai{width:100%;margin-top:14px;border-collapse:collapse;font-size:15px}.kadai td{padding:8px 6px;border-bottom:2px dashed #E3DED3}.kadai b{font-size:19px}
+.prize{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}.prize th,.prize td{padding:8px;border-bottom:2px dashed #E3DED3;text-align:left;white-space:nowrap}
+.scroll{overflow-x:auto}
+.point{margin-top:20px;background:#FFD23F;border:2px solid #1B1B2F;border-radius:24px;padding:22px 26px;box-shadow:6px 6px 0 #1B1B2F}
+.more{margin-top:20px}.more summary{cursor:pointer;font-family:'Dela Gothic One';font-size:20px;min-height:44px;display:flex;align-items:center}
+.ask{display:inline-block;background:#D9D4FF;border:2px solid #1B1B2F;border-radius:999px;padding:0 10px;font-size:12px;font-weight:900}
+.court{width:100%;height:auto;margin-top:12px;font-family:'Zen Kaku Gothic New'}
+.nlink{display:inline-block;margin:-6px 0 18px;background:#FFD23F;border:2px solid #1B1B2F;border-radius:999px;padding:10px 18px;font-weight:900;font-size:15px;text-decoration:none}
 .card{background:#FFFFFF;border:2px solid #1B1B2F;border-radius:24px;padding:24px 26px}
 .h2{margin:0;font-family:'Dela Gothic One';font-weight:400;font-size:clamp(32px,4vw,44px)}
 .lead{margin:12px 0 0;font-size:17px;line-height:1.8}
@@ -71,8 +102,9 @@ input,select,button{font-family:inherit}
 <a href="#value" style="text-decoration: none">あそぶ・まなぶ・つながる</a>
 <a href="#schedule" style="text-decoration: none">スケジュール</a>
 <a href="#photo" style="text-decoration: none">フォト</a>
+<a href="#hanetsuki" style="text-decoration: none">大会・作品展</a>
 <a href="#faq" style="text-decoration: none">はじめての方へ</a>
-<a href="#fee" style="text-decoration: none">会費・役割</a>
+<a href="#fee" style="text-decoration: none">会費</a>
 <a href="#join" style="text-decoration: none; background: #1B1B2F; color: #FFFCF5; padding: 12px 20px; border-radius: 999px; min-height: 20px">入会する</a>
 </nav>
 </div>
@@ -214,11 +246,151 @@ input,select,button{font-family:inherit}
 </section>
 
 
+
+<!-- 作品展 応募要項 -->
+<section class="doc evs"><details class="ev" id="sakuhin"><summary style="background:#ECE9FF">
+<p class="kicker">川崎市子ども会連盟 主催　令和8年度</p>
+<h2 class="h2">第60回 作品展 応募要項</h2>
+<p class="lead">書道・絵画・ちぎり絵・イラストの4部門。応募は各部門ひとり1点までです。</p>
+<span class="open">ひらいて見る</span></summary><div class="evbody"><div class="dates">
+<div><span>全作品展示</span><b>2/11（木・祝）〜2/18（木）</b><small>最終日は17時まで／高津市民館 11・12階</small></div>
+<div><span>作品審査</span><b>2/13（土）</b><small>10:00〜16:00／高津市民館</small></div>
+<div><span>表彰式</span><b>2/23（火・祝）</b><small>高津市民館 12階 大会議室</small></div>
+<div><span>堰子ども会の提出先・締切</span><b><span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span></b></div>
+</div>
+<div class="bu">
+<div class="card"><p class="bt" style="background:#FFE3D8">書道の部</p>
+<table class="kadai"><tr><td>小1・2年</td><td><b>ふれあい</b></td><td>楷書</td></tr><tr><td>小3・4年</td><td><b>助け合い</b></td><td>楷書</td></tr><tr><td>小5・6年</td><td><b>共に生きる</b></td><td>楷書</td></tr><tr><td>中学生</td><td><b>永遠の友情</b></td><td>楷書・行書・草書</td></tr></table>
+<ul><li>用紙：画仙半切紙（34.8cm×134cm）</li><li>区名は「多摩」と書く（「区」は書かない）</li><li>学年は「小一」「中二」のように書く（「生」は書かない）</li><li>楷書は「とめ・はね・はらい」に気をつけて</li></ul>
+<p class="note">課題には、子ども会の活動を通して人と「ふれあい」「助け合い」「共に生きる」ことを学び、「永遠の友情」を育ててほしいという願いが込められています。</p></div>
+<div class="card"><p class="bt" style="background:#FFF3C4">絵画の部<small>幼児〜中学生</small></p>
+<ul><li>課題：自由</li><li>画材：絵の具・クレヨン・色鉛筆（<b>サインペンは使わない</b>）</li><li>用紙：白画用紙 A3（297×420mm）または六つ切画用紙（310×440mm）</li><li class="ng">マンガやアニメのキャラクターを描いた作品は審査の対象外</li></ul></div>
+<div class="card"><p class="bt" style="background:#DDF1FF">ちぎり絵の部<small>小学生〜中学生</small></p>
+<ul><li>課題：自由。色紙・包装紙・広告紙などの紙を<b>ちぎって</b>貼った作品</li><li>用紙：絵画の部と同じ</li></ul>
+<p class="sub">審査の対象外になる作品</p>
+<ul><li class="ng">背景を絵の具などで塗った、背景の大部分が貼り残し、画材で書き足した</li><li class="ng">立体的な貼りもの（新聞をこより状にして貼る など）</li><li class="ng">紙以外の素材（綿・落ち葉・ひも など）を使った</li><li class="ng">ハサミ・パンチ・シュレッダーなどで切った紙を貼った</li><li class="ng">マンガやアニメのキャラクターを描いた</li></ul></div>
+<div class="card"><p class="bt" style="background:#ECE9FF">イラストの部<small>幼児〜中学生</small></p>
+<ul><li>課題：自由（絵の具・クレヨン・カラーペンなど）</li><li>用紙：画用紙は自由（ケント紙・水彩紙など）。サイズは絵画の部と同じ</li><li>セリフなどの文字は入れず、絵だけにする（看板などの文字は風景としてOK）</li><li>本人が考えた作品であること</li><li class="ng">パソコンなどを使ったデジタル作品は不可</li></ul></div>
+</div>
+<div class="card" style="margin-top:20px">
+<p class="sub" style="margin-top:0">応募するときの注意</p>
+<ol><li>絵画・ちぎり絵・イラストは、画用紙の<b>裏</b>に「区子連名・子ども会名・氏名・学年・作品のタイトル」を書く</li><li>応募は各部門ひとり1点まで</li><li>幼児の絵画は、応募用紙の学年欄に年齢（〇才）を書く</li><li>子ども会の広報物・ホームページ・東京新聞に、作品の写真と応募者名が載ります</li></ol>
+<p class="note">変更点：絵画・イラストの「画用紙の塗り残しがないように」という条件は、令和7年度からなくなりました。白を残す表現もOKです。</p>
+</div>
+<details class="card more"><summary>表彰の数（入選数の最大）</summary>
+<div class="scroll"><table class="prize"><thead><tr><th>部門</th><th>区分</th><th>最優秀</th><th>優秀</th><th>入選</th><th>計</th></tr></thead><tbody>
+<tr><td>書道</td><td>小学生（課題ごと）</td><td>1</td><td>5</td><td>7</td><td>13×3＝39</td></tr>
+<tr><td>書道</td><td>中学生</td><td>1</td><td>2</td><td>5</td><td>8</td></tr>
+<tr><td>絵画</td><td>幼児</td><td>1</td><td>1</td><td>3</td><td>5</td></tr>
+<tr><td>絵画</td><td>小・中学生</td><td>1</td><td>5</td><td>7</td><td>13</td></tr>
+<tr><td>ちぎり絵</td><td>小・中学生</td><td>1</td><td>5</td><td>5</td><td>11</td></tr>
+<tr><td>イラスト</td><td>幼児・小・中学生</td><td>1</td><td>1</td><td>5</td><td>7</td></tr>
+<tr><td colspan="5"><b>合計</b></td><td><b>83</b></td></tr></tbody></table></div>
+<p class="note">第60回を記念した賞の設置も検討されています。</p></details>
+</div></details></section>
+
+<!-- 羽根つき大会 -->
+<section class="doc evs"><details class="ev" id="hanetsuki"><summary style="background:#DDF1FF">
+<p class="kicker">稲田部会・多摩区大会・川崎市大会</p>
+<h2 class="h2">羽根つき大会 ルールブック</h2>
+<p class="lead">1月17日の稲田部会は「稲田部会のルール」、区大会・市大会は「川崎市子ども会連盟のルール」で行います。稲田部会は区・市と違うところがあるので気をつけてください。</p>
+<span class="open">ひらいて見る</span></summary><div class="evbody"><div class="dates">
+<div><span>稲田部会</span><b>1/17（日）</b><small>8:45 開会式／稲田小学校 体育館</small></div>
+<div><span>多摩区大会</span><b>1/24（日）</b><small>午前中〜／稲田小学校</small></div>
+<div><span>川崎市大会</span><b>2/6（土）</b><small>詳細は後日お知らせします</small></div>
+</div>
+<div class="point">
+<p class="sub" style="margin-top:0">ここがポイント</p>
+<ul>
+<li><b>個人戦に出る人は、団体戦には出られません。</b>どちらか一方を選びます。</li>
+<li><b>選手がいない学年は、下の学年の子がくりあげで出場できます。ただし1つ上の学年まで</b>（例：2年生が3年生の枠に入るのはOK、4年生の枠はNG）。同じ子が2つの学年に出ることはできません。</li>
+<li><b>稲田部会の個人戦は12点先取。</b>どちらかが12点取ったら終了です（準々決勝まで）。</li>
+<li>羽子板は自分で持っていきます（木製・大きさ自由）。羽根は本部が用意します。室内用の運動靴を忘れずに。</li>
+</ul></div>
+
+<div class="card" style="margin-top:20px">
+<p class="bt" style="background:#FFE3D8">稲田部会のルール<small>2026年11月改訂</small></p>
+<div class="bu" style="margin-top:12px">
+<div><p class="sub">団体の部</p><ul>
+<li><b>小学生</b>：各学年の選手1名＋補欠1名＋監督1名で1チーム</li>
+<li><b>中学生</b>：学年を問わず正選手3名＋補欠1名＋監督1名</li>
+<li><b>お母さん</b>：子ども会に入っている母親が原則。選手3名＋補欠1名＋監督1名</li>
+<li>トーナメント方式。1回戦は全選手が試合をし、2回戦〜準決勝は勝敗が決まったところで終了。決勝戦は全選手が試合をする</li>
+<li>試合のこまかいルールは市連盟のルールで行う</li></ul></div>
+<div><p class="sub">個人の部</p><ul>
+<li>小学生1部（1・2年）・2部（3・4年）・3部（5・6年）・中学生・お母さん</li>
+<li>準々決勝まではコートの移動なし。<b>3本ずつ交互にサーブし、12点先取で勝ち</b></li>
+<li>じゃんけんで、サーブかコートを選ぶ</li>
+<li>準決勝・決勝は市連盟のルール（3セット制）で行う</li></ul>
+<p class="sub">そのほか</p><ul><li>団体戦の選手は、ゼッケンと鉢巻き（またはビブス）を着ける</li></ul></div>
+</div></div>
+
+<div class="card" style="margin-top:20px">
+<p class="bt" style="background:#DDF1FF">コート</p>
+<svg class="court" viewBox="0 0 820 300" role="img" aria-label="コート図。幅3メートル、長さ8メートル。中央にネット、ネットから1メートルの位置にサービスライン">
+<rect x="10" y="40" width="800" height="200" fill="#FFF8D6" stroke="#1B1B2F" stroke-width="5"/>
+<line x1="310" y1="40" x2="310" y2="240" stroke="#1B1B2F" stroke-width="4"/><line x1="510" y1="40" x2="510" y2="240" stroke="#1B1B2F" stroke-width="4"/>
+<line x1="410" y1="20" x2="410" y2="260" stroke="#E04414" stroke-width="6" stroke-dasharray="10 6"/>
+<text x="410" y="14" text-anchor="middle" font-size="18" font-weight="900" fill="#E04414">ネット</text>
+<text x="160" y="146" text-anchor="middle" font-size="20" font-weight="700">自分のコート</text><text x="660" y="146" text-anchor="middle" font-size="20" font-weight="700">相手のコート</text>
+<text x="360" y="146" text-anchor="middle" font-size="16">1m</text><text x="460" y="146" text-anchor="middle" font-size="16">1m</text>
+<text x="310" y="232" text-anchor="middle" font-size="13" fill="#5A5A6E">サービスライン</text><text x="510" y="232" text-anchor="middle" font-size="13" fill="#5A5A6E">サービスライン</text>
+<text x="410" y="290" text-anchor="middle" font-size="18" font-weight="700">長さ 8m（片側4m）× 幅 3m</text>
+</svg>
+<ul><li>ネットの高さ：小学生 1.6m、中学生・お母さん 1.8m（透明なビニールなどを張る）</li><li>サービスラインはネットから1mのところ。中心線はなし</li><li>コートの横に監督席があります</li></ul></div>
+
+<details class="card more"><summary>川崎市子ども会連盟のルール（区大会・市大会）</summary>
+<p class="sub">出場できる人</p><ul>
+<li>その年度の安全共済会に登録している人（全員共通）</li>
+<li><b>団体</b>：小学生は各学年の正選手・補欠各1名、監督1名、コーチ2名で1チーム。中学生・お母さんは正選手3名、補欠1名、監督・コーチ各1名</li>
+<li><b>個人</b>：小学生1部（1・2年）・2部（3・4年）・3部（5・6年）・中学生・お母さん。各部1名</li>
+<li>市大会には、小学生・中学生団体は各区2チーム、お母さん団体は各区1チーム、個人は各部各区1名が出場</li>
+<li>選手が欠けた学年は、学年を上げて出場できる（くりあげは1学年アップのみ）。同じ選手が他の学年に出るのは不可</li>
+<li>個人戦に出る人は団体戦に出られない</li>
+<li>幼児は小学生団体には出られるが、個人戦には出られない</li>
+<li>中学生は学年の制限なし。お母さんは子ども会の指導者なら、選手との続柄は問わない</li>
+<li>大会当日、受付に登録用紙を出す</li></ul>
+<p class="sub">用具</p><ul><li>胸と背中に区名入りのゼッケン</li><li>羽子板は持ち込み（木製・大きさ自由）。羽根は3ツ羽で本部が用意</li><li>室内用の運動靴</li></ul>
+<p class="sub">勝ち負けの決め方</p><ul>
+<li>3セット制で、先に2セット取った方の勝ち</li>
+<li>1セット7点。6対6になったら8点先取</li>
+<li>小学生団体は1年生から順に対戦し、先に4勝した方の勝ち。6年生まで終わって3対3なら代表戦（選手の交代はできない）</li>
+<li>中学生・お母さん団体は先に2勝した方の勝ち</li>
+<li>団体戦の1試合目は、勝敗が決まっても最後まで行う</li></ul>
+<p class="sub">試合の始め方</p><ul>
+<li>じゃんけんで先攻サーブかコートを選ぶ（団体は代表者、または学年ごと）。セットごとに交代</li>
+<li data-ask>審判が羽根を3つほど選び、選手がラリーして飛びを確かめて1つ選ぶ。壊れない限りその羽根を使う <span class="ask">この場面はないこともあります</span></li>
+<li data-ask>試合前に、両選手がサーブ1本ずつでラリー練習ができる（2セット目からは練習なし） <span class="ask">この場面はないこともあります</span></li>
+<li>主審の笛の合図で開始</li></ul>
+<p class="sub">サーブ</p><ul>
+<li>3ポイントごとに交互に打つ。6対6からは1ポイントずつ交代</li>
+<li><b>下手打ちだけ</b>（横手・上手はだめ）。羽子板の先を下に向け、持ち手は肩より下</li>
+<li>サービスラインより後ろから打ち、相手のサービスラインを越える。<b>1・2年生はコート内のどこから打ってもOK</b></li>
+<li>打ち直しになるファール：空振り／羽根をコートに落とした／サービスラインを踏み越えた（3年生以上）／相手のサービスラインを越えなかった／ラインアウト／ネットに触れて相手コートへ入った／羽根を2回当てた</li></ul>
+<p class="sub">レシーブ・ラリー</p><ul>
+<li>サーブは下手打ちで返す。2回で返すときは、1回目は自由、2回目は下手打ち</li>
+<li>羽根はすべて2回以内で返す。ネットに当たって戻った羽根も打ち返してよい（合わせて2回まで）</li>
+<li>サービスラインより内側でのジャンプスマッシュは禁止。外側で打っても内側に着地したらファール</li>
+<li>サービスラインの内側で相手のスマッシュをブロックするのは禁止</li>
+<li>羽子板がネットを越えたら「オーバーネット」、羽子板や体（帽子も）がネットに触れたら「タッチネット」。同時ならやり直し</li>
+<li>コートの外から返すときは、ネットの上・支柱より内側を通ればイン</li>
+<li>サーブ順を間違えたとき：1本目の後ならやり直し、2本目の後ならそのまま3本目まで打ち、次の番から直す</li>
+<li>作戦タイムは1セット1回、30秒以内。選手か監督が審判に申し出る（コーチ1人まで加われる）</li>
+<li>選手の交代は、セットが終わったときか、けがなどで続けられないとき</li></ul>
+<p class="sub">相手の点になるとき</p><ul>
+<li>サーブを2回続けて失敗した</li><li>2回以内に返せなかった</li><li>打ち返した羽根がコートの外に出た</li><li>オーバーネット・タッチネット</li><li>相手のスマッシュをブロックした</li><li>サービスラインの内側でジャンプスマッシュをした</li><li>体に羽根が当たった</li><li>羽根を羽子板に乗せて打った</li></ul>
+<p class="sub">応援のマナー</p><ul>
+<li>監督席や応援席から、プレー中に指示を出すのは禁止（監督はタイムを取って指示）</li>
+<li>応援はOK。ただし相手を威圧しないように</li>
+<li>判定への異議を申し立てられるのは監督だけ</li></ul>
+</details>
+</div></details></section>
+
 <section id="faq" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px">
 <h2 style="margin: 0; font-family: 'Dela Gothic One'; font-weight: 400; font-size: clamp(32px, 4vw, 44px)">はじめての方へ<span style="font-size: 0.55em; margin-left: 14px; background: #FFD23F; border: 2px solid #1B1B2F; border-radius: 999px; padding: 4px 14px; vertical-align: middle; font-family: 'Zen Kaku Gothic New'; font-weight: 900">ぶっちゃけQ&amp;A</span></h2>
 <div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 22px; padding: 24px 26px"><p style="margin: 0; font-weight: 900; font-size: 17px"><span style="color: #E04414; margin-right: 8px">Q.</span>会費はいくら？</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8">お子さん1人ずつにかかります。年長さん〜小学生は1,600円（年会費1,400円＋安全会費200円）、0歳〜年中さんは会費無料で、安全会費の200円だけ。行事に参加する保護者もお一人200円です。<a href="#fee" style="font-weight:900">くわしい計算と早見表へ</a></p></div>
-<div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 22px; padding: 24px 26px"><p style="margin: 0; font-weight: 900; font-size: 17px"><span style="color: #E04414; margin-right: 8px">Q.</span>役員は必ず回ってくる？</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8">未就学のお子さんだけのご家庭は、役員・係はありません。小学生になったら、1家庭1つの係をお願いする形を考えています（検討中）。<a href="#role" style="font-weight:900">役割の一覧へ</a></p></div>
+<div hidden style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 22px; padding: 24px 26px"><p style="margin: 0; font-weight: 900; font-size: 17px"><span style="color: #E04414; margin-right: 8px">Q.</span>役員は必ず回ってくる？</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8">未就学のお子さんだけのご家庭は、役員・係はありません。小学生になったら、1家庭1つの係をお願いする形を考えています（検討中）。<a href="#role" style="font-weight:900">役割の一覧へ</a></p></div>
 <div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 22px; padding: 24px 26px"><p style="margin: 0; font-weight: 900; font-size: 17px"><span style="color: #E04414; margin-right: 8px">Q.</span>共働きでも大丈夫？</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8"><span class="wip"><svg class="ch" viewBox="0 0 64 64" aria-hidden="true"><g class="bd"><circle cx="30" cy="40" r="16" fill="#FFE3D8" stroke="#1B1B2F" stroke-width="2.5"/><path d="M13 33a17 17 0 0 1 34 0z" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="31" width="40" height="5" rx="2.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2.5"/><circle cx="24" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="36" cy="42" r="2.2" fill="#1B1B2F"/><circle cx="20" cy="47" r="2.2" fill="#FF9AAE"/><circle cx="40" cy="47" r="2.2" fill="#FF9AAE"/><path d="M26 48q4 3.5 8 0" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-linecap="round"/></g><g class="hm"><rect x="46" y="22" width="4" height="22" rx="2" fill="#B5793F" stroke="#1B1B2F" stroke-width="2"/><rect x="41" y="17" width="14" height="8" rx="2" fill="#8C8C9E" stroke="#1B1B2F" stroke-width="2"/></g><g class="sp" stroke="#E04414" stroke-width="2.5" stroke-linecap="round"><path d="M58 50l4-2M57 56l5 1M53 59l1 4"/></g></svg>建設中</span><br>ただいま回答を準備中です。気になる方は役員までお気軽にどうぞ。</p></div>
 <div style="background: #FFFFFF; border: 2px solid #1B1B2F; border-radius: 22px; padding: 24px 26px"><p style="margin: 0; font-weight: 900; font-size: 17px"><span style="color: #E04414; margin-right: 8px">Q.</span>未就学児や、転入してきたばかりでも入れる？</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8">堰在住の0歳〜小学6年生なら大歓迎。未就学児は保護者の付き添いをお願いしています。途中入会もOKで、10月以降なら会費は半額です。</p></div>
 </div>
@@ -252,7 +424,8 @@ input,select,button{font-family:inherit}
 </section>
 
 <!-- 役員・お手伝い -->
-<section id="role" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px">
+<!-- 役員・お手伝い：いったん非表示。表示するときは hidden を消す -->
+<section id="role" hidden style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px">
 <h2 class="h2">役員・お手伝いのこと<span class="plan">検討中の案</span></h2>
 <p class="lead">いまは、昔から関わってくださっている方を中心に「やれる人がやる」形で運営しています。これからは負担が一部の人に集まらないよう、お子さんの年齢に合わせて少しずつ分担する形にしていく予定です。</p>
 <div class="steps">
@@ -322,10 +495,10 @@ const EVENTS = [
     ];
     // お知らせはここに追加（新しい順）。掲載から14日間は New! が付きます
     const NEWS = [
-      { id: 'hanetsuki', date: '2026-12-12', tag: 'イベント', title: '羽根つき大会のご案内（部会・区大会・市大会）',
+      { id: 'hanetsuki', link: '#hanetsuki', linkText: '羽根つき大会のルールを見る', date: '2026-12-12', tag: 'イベント', title: '羽根つき大会のご案内（部会・区大会・市大会）',
         body: '■ 日程\n・稲田部会　1月17日（日）8:45開会式／稲田小学校 体育館（お昼過ぎ終了予定）\n・多摩区大会　1月24日（日）\n・市大会　2月6日（土）\n※詳細は後日お知らせします。\n\n■ 部門（個人戦か団体戦のどちらか一方に出場できます）\n【団体戦】\n・小学生の部：小1〜小6の各1名、計6名で1チーム（下の学年の子が上の学年の枠に入るのはOK）\n・中学生の部：3名で1チーム\n・お母さんの部：3名で1チーム\n【個人戦】\n・小学生Ⅰ部（小1・小2）／Ⅱ部（小3・小4）／Ⅲ部（小5・小6）' },
-      { id: 'sakuhin', date: '2026-12-12', tag: '募集', title: '第60回 作品展の応募要項（書道・絵画・ちぎり絵・イラスト）',
-        body: '■ 書道の部（課題）\n小1・2「ふれあい」／小3・4「助け合い」／小5・6「共に生きる」（いずれも楷書）／中学生「永遠の友情」\n■ 絵画の部（幼児〜中学生）・ちぎり絵の部（小学生〜中学生）・イラストの部（幼児〜中学生）：課題は自由\n※マンガやアニメのキャラクターを描いた作品は審査の対象外です。\n※応募は各部門ひとり1点まで。\n\n■ 全作品展示　2月11日（木・祝）〜18日（木）高津市民館 11・12階\n■ 表彰式　2月23日（火・祝）高津市民館 12階\n\n用紙サイズなど細かいルールは役員までお問い合わせください。' },
+      { id: 'sakuhin', link: '#sakuhin', linkText: '応募要項をくわしく見る', date: '2026-12-12', tag: '募集', title: '第60回 作品展の応募要項（書道・絵画・ちぎり絵・イラスト）',
+        body: '■ 書道の部（課題）\n小1・2「ふれあい」／小3・4「助け合い」／小5・6「共に生きる」（いずれも楷書）／中学生「永遠の友情」\n■ 絵画の部（幼児〜中学生）・ちぎり絵の部（小学生〜中学生）・イラストの部（幼児〜中学生）：課題は自由\n※マンガやアニメのキャラクターを描いた作品は審査の対象外です。\n※応募は各部門ひとり1点まで。\n\n■ 全作品展示　2月11日（木・祝）〜18日（木）高津市民館 11・12階\n■ 表彰式　2月23日（火・祝）高津市民館 12階\n\n用紙サイズや注意点は、下の「くわしく見る」から確認できます。' },
       { id: 'matome', date: '2026-12-01', tag: 'イベント', title: '12月〜2月のイベントまとめ',
         body: '・12月29日（火）火の用心　夕方ごろから。堰青年会さんと一緒に町内を回ります\n・1月17日（日）羽根つき大会（稲田部会）朝から昼過ぎまで／稲田小学校\n・1月24日（日）羽根つき大会（多摩区大会）午前中から／稲田小学校\n・2月6日（土）羽根つき大会（市大会）\n・2月21日（日）堰子ども会 日帰りツアー\n\n追加のイベントは随時お知らせします。' }
     ];
@@ -353,7 +526,7 @@ function drawNews(){
   +(isNew?'<span style="background:#1B1B2F;color:#FFD23F;border-radius:999px;padding:3px 11px;font-weight:900;font-size:12px">New!</span>':'')
   +'<span style="flex:1 1 260px;font-weight:900;font-size:16px;line-height:1.5">'+esc(n.title)+'</span>'
   +'<span aria-hidden="true" style="font-weight:900;font-size:22px;width:24px;text-align:center">'+(open?'−':'+')+'</span></button>'
-  +(open?'<div style="margin:0 0 18px;background:#FFFCF5;border:2px solid #1B1B2F;border-radius:18px;padding:18px 22px;font-size:15px;line-height:1.9;white-space:pre-line">'+esc(n.body)+'</div>':'')
+  +(open?'<div style="margin:0 0 18px;background:#FFFCF5;border:2px solid #1B1B2F;border-radius:18px;padding:18px 22px;font-size:15px;line-height:1.9;white-space:pre-line">'+esc(n.body)+'</div>'+(n.link?'<a class="nlink" href="'+esc(n.link)+'">'+esc(n.linkText)+' →</a>':''):'')
   +'</li>';}).join('');
 }
 drawNews();
@@ -363,6 +536,9 @@ const num=id=>Math.max(0,Math.min(99,parseInt($(id).value,10)||0));
 function calc(){const k=num('c-k'),y=num('c-y'),a=num('c-a'),h=$('c-h').checked;const fee=h?700:1400;const tot=k*(fee+200)+y*200+a*200;
 $('c-f').textContent=(fee+200).toLocaleString()+'円×'+k+'人 ＋ 200円×'+y+'人 ＋ 200円×'+a+'人';$('c-t').textContent=tot.toLocaleString();}
 ['c-k','c-y','c-a','c-h'].forEach(id=>$(id).addEventListener('input',calc));calc();
+function openHash(){const h=location.hash.slice(1);if(!h)return;const el=document.getElementById(h);if(el&&el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',openHash);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&el.tagName==='DETAILS')el.open=true;});openHash();
 $('join-form').addEventListener('submit',e=>{e.preventDefault();$('join-msg').textContent='※試作版のため、まだ送信はされません。本番では役員に届く仕組みをつなぎます。';});
 }
 </script>
